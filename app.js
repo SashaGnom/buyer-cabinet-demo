@@ -406,6 +406,7 @@ async function configureInvoiceLinks(order) {
 
   links.forEach((link) => {
     link.href = invoiceUrl;
+    if (link.hasAttribute("download")) link.setAttribute("download", fileName);
     link.dataset.available = "false";
     link.setAttribute("aria-disabled", "true");
     link.addEventListener("click", (event) => {
@@ -473,8 +474,8 @@ async function init() {
     renderSummary(order);
     renderPositions();
     renderDemoState();
-    await configureInvoiceLinks(order);
     bindEvents();
+    await configureInvoiceLinks(order);
 
     console.info("Order data validation passed:", {
       request: order.number,
