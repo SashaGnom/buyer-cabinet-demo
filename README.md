@@ -54,12 +54,15 @@
 
 ## Локальный запуск
 
-Нужен Python 3. Из корневой папки проекта выполните:
+Нужен Python 3. Для проверяющего, который клонирует репозиторий:
 
 ```powershell
-cd D:\zadacha
+git clone https://github.com/SashaGnom/buyer-cabinet-demo.git
+cd buyer-cabinet-demo
 py -m http.server 4173
 ```
+
+На компьютере автора исходная папка проекта — `D:\zadacha`; из неё локальный сервер запускается той же последней командой.
 
 Откройте в браузере:
 

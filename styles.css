@@ -310,6 +310,10 @@ h1 { margin: 7px 0 5px; color: #1b2940; font-family: 'Manrope', sans-serif; font
 .requisites-note { margin-top: 15px; padding-top: 11px; border-top: 1px solid #eff1f5; color: #a0a8b4; font-size: 8px; line-height: 1.45; }
 .next-panel h2 { max-width: 370px; margin-top: 8px; font-size: 16px; }
 .next-panel > p { max-width: 460px; margin: 9px 0 0; color: #7e899b; font-size: 10px; line-height: 1.6; }
+.next-action { display: flex; align-items: flex-start; gap: 8px; margin-top: 11px; padding: 9px 10px; border: 1px solid #e6efe9; border-radius: 7px; color: #53806b; background: #f3faf6; font-size: 9px; font-weight: 700; line-height: 1.5; }
+.next-action::before { content: "✓"; display: grid; place-items: center; flex: 0 0 15px; width: 15px; height: 15px; border-radius: 50%; color: #fff; background: #62a17d; font-size: 9px; }
+.next-action.action-required { border-color: #dce7fa; color: #41639e; background: #f3f7ff; }
+.next-action.action-required::before { content: "!"; color: #fff; background: #6689ce; }
 .next-divider { height: 1px; margin: 16px 0 12px; background: #edf0f4; }
 .next-document { display: flex; align-items: center; gap: 10px; }
 .next-document-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: #c15c60; background: #fff0ef; }
