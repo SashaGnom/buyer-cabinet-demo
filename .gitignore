@@ -1,0 +1,10 @@
+# Original assignment materials kept at the project root for local reference
+/brief.md
+/order.json
+/positions.csv
+/invoice-demo.pdf
+
+# Local development artefacts
+.DS_Store
+Thumbs.db
+*.log

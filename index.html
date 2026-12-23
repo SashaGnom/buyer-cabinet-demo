@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a2b">
+  <meta name="description" content="Кабинет покупателя — заявка №853933, подбор товаров и учебный счёт.">
+  <title>Кабинет покупателя · Заявка №853933</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Основная навигация">
+      <a class="brand" href="#overview" aria-label="Кабинет покупателя, на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 16 6l9 17.5M11.5 16h9M9.3 23.5h13.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-copy"><strong>СНАБ.ПОРТАЛ</strong><small>кабинет покупателя</small></span>
+      </a>
+
+      <div class="sidebar-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview" data-nav="overview">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span>Обзор заявки</span>
+        </a>
+        <a class="nav-link" href="#positions" data-nav="positions">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h10"/><circle cx="18" cy="17.5" r="2.5"/></svg>
+          </span>
+          <span>Товарные позиции</span>
+          <span class="nav-count" id="nav-item-count">10</span>
+        </a>
+        <a class="nav-link" href="#documents" data-nav="documents">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4M8.5 12h7M8.5 16h7"/></svg>
+          </span>
+          <span>Документы</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 17.5v.01M9.2 9a2.9 2.9 0 1 1 4.9 2.1c-1.1 1-2.1 1.4-2.1 3"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <strong>Нужна помощь?</strong>
+          <p>По вопросам заявки обратитесь к своему менеджеру.</p>
+          <span class="help-caption">Демонстрационный кабинет</span>
+        </div>
+        <div class="sidebar-foot"><span class="sidebar-foot-dot"></span> Защищённое соединение</div>
+      </div>
+    </aside>
+
+    <main class="main" id="overview">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M7 23.5 16 6l9 17.5M11.5 16h9M9.3 23.5h13.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <strong>СНАБ.ПОРТАЛ</strong>
+        </div>
+        <div class="topbar-context"><span class="topbar-context-dot"></span> Кабинет покупателя <span class="topbar-separator">/</span> Заявки</div>
+        <div class="account">
+          <span class="account-avatar" aria-hidden="true">УП</span>
+          <span class="account-name"><strong>Учебный покупатель</strong><small>ООО · организация</small></span>
+          <svg class="chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="breadcrumbs"><a href="#overview">Главная</a><span>/</span><span>Заявка №853933</span></div>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">ЗАКУПКИ <span class="eyebrow-line"></span> ЛИЧНЫЙ КАБИНЕТ</div>
+            <h1>Заявка <span class="number-mark">№</span><span id="order-number">853933</span></h1>
+            <p class="page-subtitle">Состав предложения, ход обработки и документы по вашей заявке.</p>
+          </div>
+          <a class="button button-primary heading-action" href="./assets/invoice-demo.pdf" download="Счёт-DEMO-853933.pdf" id="heading-invoice-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+            Скачать счёт
+          </a>
+        </section>
+
+        <section class="status-banner" aria-live="polite">
+          <div class="status-banner-main">
+            <span class="status-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.6 9l5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3.5Z"/></svg>
+            </span>
+            <div>
+              <div class="status-kicker">ТЕКУЩИЙ СТАТУС</div>
+              <div class="status-title" id="current-status-title">Подбираем товары</div>
+              <p class="status-description" id="current-status-description">9 из 10 позиций подобраны. По одной позиции сотрудники уточняют предложение поставщика.</p>
+            </div>
+          </div>
+          <div class="status-banner-side">
+            <span class="status-pill status-pill-blue" id="current-status-pill">В работе</span>
+            <span class="status-side-caption" id="current-status-side">Осталась 1 позиция</span>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Краткая информация по заявке">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Подобрано позиций</span><span class="metric-symbol metric-symbol-blue" aria-hidden="true">↗</span></div>
+            <div class="metric-value"><span id="processed-count">9</span><span class="metric-denom"> / <span id="total-count">10</span></span></div>
+            <div class="metric-foot"><span class="mini-progress"><span id="progress-fill"></span></span><span id="progress-label">90% заявки</span></div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">Сумма подобранных позиций</span><span class="metric-symbol metric-symbol-green" aria-hidden="true">₽</span></div>
+            <div class="metric-value metric-money" id="total-amount">131 786 ₽</div>
+            <div class="metric-foot"><span class="metric-foot-dot green"></span> По 9 позициям, включённым в счёт</div>
+          </article>
+          <article class="metric-card metric-card-pending">
+            <div class="metric-top"><span class="metric-label">Ожидает подбора</span><span class="metric-symbol metric-symbol-amber" aria-hidden="true">…</span></div>
+            <div class="metric-value"><span id="pending-count">1</span><span class="metric-denom"> позиция</span></div>
+            <div class="metric-foot"><span class="metric-foot-dot amber"></span> Не включена в текущий итог</div>
+          </article>
+        </section>
+
+        <section class="overview-grid">
+          <article class="panel process-panel" id="process-panel">
+            <div class="panel-heading">
+              <div><div class="section-overline">ОБРАБОТКА ЗАЯВКИ</div><h2>Этапы работы</h2></div>
+              <label class="demo-control" for="demo-state">
+                <span>Демо-состояние</span>
+                <select id="demo-state" aria-label="Переключить демонстрационное состояние заявки">
+                  <option value="matching">Подбор товаров · сейчас</option>
+                  <option value="offer">Предложение готово</option>
+                  <option value="paid">Оплата подтверждена</option>
+                  <option value="shipping">Отгрузка запланирована</option>
+                </select>
+              </label>
+            </div>
+            <div class="timeline" id="timeline" aria-label="Этапы обработки заявки">
+              <div class="timeline-step done"><span class="timeline-point">✓</span><div><strong>Заявка получена</strong><small>Список товаров принят</small></div></div>
+              <div class="timeline-step current"><span class="timeline-point">2</span><div><strong>Подбор товаров</strong><small>9 из 10 позиций</small></div></div>
+              <div class="timeline-step"><span class="timeline-point">3</span><div><strong>Предложение</strong><small>Следующий этап</small></div></div>
+              <div class="timeline-step"><span class="timeline-point">4</span><div><strong>Передача поставщикам</strong><small>После согласования</small></div></div>
+              <div class="timeline-step"><span class="timeline-point">5</span><div><strong>Отгрузка</strong><small>По срокам поставщика</small></div></div>
+            </div>
+            <div class="process-note" id="process-note">
+              <span class="process-note-icon" aria-hidden="true">i</span>
+              <p>Подбор ещё не завершён. Как только найдём предложение по последней позиции, состав и итоговую стоимость можно будет пересмотреть.</p>
+            </div>
+            <div class="demo-disclaimer">Демонстрация: переключение меняет только отображение статусов, исходные учебные данные не изменяются.</div>
+          </article>
+
+          <article class="panel payment-panel">
+            <div class="panel-heading">
+              <div><div class="section-overline">ОПЛАТА</div><h2>Состояние счёта</h2></div>
+              <span class="status-pill status-pill-amber" id="payment-pill">Не оплачено</span>
+            </div>
+            <div class="invoice-preview">
+              <div class="invoice-file-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4M8.5 12h7M8.5 16h5"/></svg>
+              </div>
+              <div class="invoice-file-meta"><strong>Счёт № <span id="invoice-number">DEMO-853933</span></strong><span>PDF · Учебный документ</span></div>
+              <span class="file-size-tag">PDF</span>
+            </div>
+            <div class="payment-total-label">К оплате по текущему счёту</div>
+            <div class="payment-total" id="payment-amount">131 786,00 ₽</div>
+            <p class="payment-explainer" id="payment-explainer">Счёт включает 9 подобранных позиций. Десятая позиция ожидает подбора и в документ не включена.</p>
+            <a class="button button-primary button-wide" href="./assets/invoice-demo.pdf" download="Счёт-DEMO-853933.pdf" id="invoice-download">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+              Скачать PDF-счёт
+            </a>
+            <a class="text-link" href="./assets/invoice-demo.pdf" target="_blank" rel="noopener" id="invoice-open">Открыть документ в новой вкладке ↗</a>
+            <div class="training-warning"><span aria-hidden="true">!</span><p>Все реквизиты и документ учебные. Счёт не предназначен для оплаты.</p></div>
+          </article>
+        </section>
+
+        <section class="panel positions-panel" id="positions">
+          <div class="panel-heading positions-heading">
+            <div><div class="section-overline">СОСТАВ ЗАЯВКИ</div><h2>Товарные позиции</h2><p class="panel-subtitle">Сопоставление исходного запроса с предложением поставщика.</p></div>
+            <div class="filter-group" role="group" aria-label="Фильтр товарных позиций">
+              <button class="filter-button active" type="button" data-filter="all">Все <span id="filter-all-count">10</span></button>
+              <button class="filter-button" type="button" data-filter="matched">Подобраны <span id="filter-matched-count">9</span></button>
+              <button class="filter-button" type="button" data-filter="pending">Ожидают <span id="filter-pending-count">1</span></button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="items-table">
+              <thead><tr>
+                <th scope="col">ПОЗИЦИЯ ПО ЗАЯВКЕ</th>
+                <th scope="col">ПРЕДЛОЖЕНИЕ ПОСТАВЩИКА</th>
+                <th scope="col" class="numeric">КОЛ-ВО</th>
+                <th scope="col" class="numeric">ЦЕНА / ЕД.</th>
+                <th scope="col" class="numeric">СУММА</th>
+                <th scope="col">ОТГРУЗКА</th>
+              </tr></thead>
+              <tbody id="items-table-body"></tbody>
+            </table>
+          </div>
+          <div class="mobile-items" id="mobile-items" aria-label="Список товарных позиций"></div>
+          <div class="table-footer">
+            <div class="table-footer-note"><span class="legend-dot matched-dot"></span> Подобрано <strong id="footer-matched-count">9</strong><span class="legend-dot pending-dot"></span> Ожидает подбора <strong id="footer-pending-count">1</strong></div>
+            <div class="table-footer-total"><span>Итого по подобранным позициям</span><strong id="table-total">131 786,00 ₽</strong></div>
+          </div>
+          <div class="total-explainer"><span class="total-info-icon" aria-hidden="true">i</span><span>Сумма рассчитана по 9 подобранным позициям. Стоимость позиции №10 пока неизвестна, поэтому она не считается нулевой и не включена в итог. После подбора итог может измениться.</span></div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel requisites-panel">
+            <div class="panel-heading"><div><div class="section-overline">ПЛАТЕЛЬЩИК</div><h2>Реквизиты покупателя</h2></div><span class="fictional-tag">Учебные данные</span></div>
+            <div class="company-name" id="payer-name">ООО Учебный покупатель</div>
+            <dl class="requisites-list">
+              <div><dt>ИНН</dt><dd id="payer-inn">0000000000</dd></div>
+              <div><dt>КПП</dt><dd id="payer-kpp">000000000</dd></div>
+              <div><dt>Адрес</dt><dd id="payer-address">Учебный адрес, дом 0</dd></div>
+              <div><dt>Электронная почта</dt><dd><a id="payer-email" href="mailto:buyer@example.com">buyer@example.com</a></dd></div>
+            </dl>
+            <div class="requisites-note">Реквизиты приведены из учебных материалов и не относятся к реальной организации.</div>
+          </article>
+
+          <article class="panel next-panel" id="documents">
+            <div class="section-overline">ЧТО ДАЛЬШЕ</div>
+            <h2 id="next-title">Ожидаем подбор последней позиции</h2>
+            <p id="next-description">Сотрудники уточняют предложение по позиции №10. После подбора можно будет проверить обновлённый состав и сумму заявки.</p>
+            <div class="next-divider"></div>
+            <div class="next-document">
+              <span class="next-document-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h7l4 4v13H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5v4h4"/></svg>
+              </span>
+              <span><strong>Счёт DEMO-853933</strong><small>PDF · доступен для скачивания</small></span>
+              <a href="./assets/invoice-demo.pdf" download="Счёт-DEMO-853933.pdf" aria-label="Скачать счёт" class="icon-download" id="bottom-invoice-download">↓</a>
+            </div>
+          </article>
+        </section>
+
+        <footer class="page-footer">
+          <span>СНАБ.ПОРТАЛ <span class="footer-divider">·</span> Демонстрационный прототип</span>
+          <span>Информация и документы приведены в учебных целях</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
