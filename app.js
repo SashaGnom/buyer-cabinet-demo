@@ -1,5 +1,4 @@
 const DATA_URL = "./data/order.json";
-const INVOICE_URL = "./assets/invoice-demo.pdf";
 
 const DEMO_STATES = {
   matching: {
@@ -112,15 +111,96 @@ function getBreakdown(order) {
 }
 
 function validateData(order) {
-  const { matched, pending, calculatedTotal } = getBreakdown(order);
-  const checks = [
-    order.items.length === Number(order.totalCount),
-    matched.length === Number(order.processedCount),
-    pending.length === Number(order.totalCount) - Number(order.processedCount),
-    calculatedTotal === Number(order.totalKopecks),
-    pending.every((item) => item.unitPriceKopecks == null && item.lineTotalKopecks == null)
-  ];
-  return checks.every(Boolean);
+  const errors = [];
+  const isPositiveInteger = (value) => Number.isSafeInteger(value) && value > 0;
+  const isMoneyValue = (value) => Number.isSafeInteger(value) && value > 0;
+
+  if (!order || typeof order !== "object" || Array.isArray(order)) {
+    return ["Корневое значение должно быть объектом."];
+  }
+
+  if (!/^\d+$/.test(String(order.number ?? ""))) errors.push("Некорректный номер заявки.");
+  if (order.currency !== "RUB") errors.push("Поддерживается только валюта RUB.");
+  if (!Array.isArray(order.items)) errors.push("Список товарных позиций отсутствует.");
+  if (!isPositiveInteger(order.totalCount)) errors.push("Некорректное общее количество позиций.");
+  if (!Number.isSafeInteger(order.processedCount) || order.processedCount < 0) errors.push("Некорректное количество подобранных позиций.");
+  if (!isMoneyValue(order.totalKopecks)) errors.push("Некорректная сумма заявки.");
+  if (!["unpaid", "paid"].includes(order.paymentStatus)) errors.push("Неизвестный статус оплаты.");
+
+  if (!order.payer || typeof order.payer !== "object") errors.push("Реквизиты плательщика отсутствуют.");
+  else {
+    ["name", "inn", "kpp", "address", "email"].forEach((key) => {
+      if (typeof order.payer[key] !== "string" || !order.payer[key].trim()) errors.push("Не заполнено поле плательщика: " + key + ".");
+    });
+    if (order.payer.isFictional !== true) errors.push("Учебные реквизиты должны быть явно помечены как фиктивные.");
+  }
+
+  if (!order.invoice || typeof order.invoice !== "object") errors.push("Данные счёта отсутствуют.");
+  else {
+    if (typeof order.invoice.number !== "string" || !order.invoice.number.trim()) errors.push("Не указан номер счёта.");
+    if (order.invoice.isTraining !== true) errors.push("Счёт должен быть помечен как учебный.");
+    if (typeof order.invoice.url !== "string" || !order.invoice.url.trim()) errors.push("Не указан путь к PDF-счёту.");
+    else {
+      try {
+        const invoiceUrl = new URL(order.invoice.url, window.location.href);
+        if (invoiceUrl.origin !== window.location.origin || !invoiceUrl.pathname.toLowerCase().endsWith(".pdf")) {
+          errors.push("Путь к PDF должен вести на локальный PDF-файл проекта.");
+        }
+      } catch {
+        errors.push("Некорректный путь к PDF-счёту.");
+      }
+    }
+  }
+
+  if (!Array.isArray(order.items)) return errors;
+  if (order.items.length !== order.totalCount) errors.push("Количество строк не совпадает с totalCount.");
+
+  const ids = new Set();
+  let matchedCount = 0;
+  let pendingCount = 0;
+  let calculatedTotal = 0;
+
+  order.items.forEach((item, index) => {
+    const row = index + 1;
+    if (!item || typeof item !== "object") {
+      errors.push("Строка " + row + " должна быть объектом.");
+      return;
+    }
+    if (!isPositiveInteger(item.id) || ids.has(item.id)) errors.push("Строка " + row + ": ID должен быть положительным и уникальным.");
+    ids.add(item.id);
+
+    if (typeof item.clientName !== "string" || !item.clientName.trim()) errors.push("Строка " + row + ": отсутствует исходное наименование.");
+    if (!isPositiveInteger(item.quantity)) errors.push("Строка " + row + ": количество должно быть положительным целым числом.");
+    if (typeof item.unit !== "string" || !item.unit.trim()) errors.push("Строка " + row + ": не указана единица измерения.");
+
+    if (item.status === "matched") {
+      matchedCount += 1;
+      if (typeof item.supplierName !== "string" || !item.supplierName.trim()) errors.push("Строка " + row + ": не указано предложение поставщика.");
+      if (typeof item.supplierSku !== "string" || !item.supplierSku.trim()) errors.push("Строка " + row + ": не указан артикул поставщика.");
+      if (!isMoneyValue(item.unitPriceKopecks)) errors.push("Строка " + row + ": некорректная цена за единицу.");
+      if (!isMoneyValue(item.lineTotalKopecks)) errors.push("Строка " + row + ": некорректная сумма строки.");
+      if (isPositiveInteger(item.quantity) && isMoneyValue(item.unitPriceKopecks) && isMoneyValue(item.lineTotalKopecks)) {
+        if (item.unitPriceKopecks * item.quantity !== item.lineTotalKopecks) errors.push("Строка " + row + ": сумма не равна цене, умноженной на количество.");
+        calculatedTotal += item.lineTotalKopecks;
+      }
+      if (typeof item.shippingEta !== "string" || !item.shippingEta.trim()) errors.push("Строка " + row + ": не указан срок отгрузки.");
+    } else if (item.status === "pending") {
+      pendingCount += 1;
+      if (item.supplierName != null || item.supplierSku != null || item.unitPriceKopecks != null || item.lineTotalKopecks != null) {
+        errors.push("Строка " + row + ": неподобранная позиция не должна содержать предложение или цену.");
+      }
+      if (item.shippingEta != null) errors.push("Строка " + row + ": срок отгрузки неподобранной позиции должен оставаться неизвестным.");
+    } else {
+      errors.push("Строка " + row + ": неизвестный статус позиции.");
+    }
+  });
+
+  if (matchedCount !== order.processedCount) errors.push("Количество подобранных строк не совпадает с processedCount.");
+  if (pendingCount !== order.totalCount - order.processedCount) errors.push("Количество ожидающих строк не совпадает с расчётным.");
+  if (calculatedTotal !== order.totalKopecks) errors.push("Сумма подобранных строк не совпадает с totalKopecks.");
+  if (!Number.isSafeInteger(calculatedTotal)) errors.push("Сумма превышает безопасный диапазон чисел.");
+
+  return errors;
 }
 
 function renderSummary(order) {
@@ -186,7 +266,10 @@ function renderDemoState() {
   statusPill.className = "status-pill " + (state.demoState === "shipping" ? "status-pill-green" : "status-pill-blue");
 
   const paymentPill = document.getElementById("payment-pill");
-  const paid = demo.payment === "paid";
+  const paymentStatus = state.demoState === "matching" && state.order
+    ? state.order.paymentStatus
+    : demo.payment;
+  const paid = paymentStatus === "paid";
   paymentPill.textContent = paid ? "Оплачено · демо" : "Не оплачено";
   paymentPill.className = "status-pill " + (paid ? "status-pill-green" : "status-pill-amber");
 
@@ -212,7 +295,7 @@ function renderPosition(item) {
       desktop: `
         <tr class="pending-row">
           <td><div class="client-product"><span class="product-index">ПОЗИЦИЯ ${index}</span>${escapeHtml(item.clientName)}</div></td>
-          <td><span class="pending-label">Ожидает подбора</span><div class="pending-product-text" style="margin-top:7px">Предложение поставщика уточняется</div></td>
+          <td><span class="pending-label">Ожидает подбора</span><div class="pending-product-text pending-product-note">Предложение поставщика уточняется</div></td>
           <td class="numeric"><span class="qty-value">${integer.format(item.quantity)} ${escapeHtml(item.unit)}</span></td>
           <td class="numeric"><span class="pending-amount">Будет определена<br>после подбора</span></td>
           <td class="numeric"><span class="pending-amount">Не включено<br>в итог</span></td>
@@ -244,7 +327,7 @@ function renderPosition(item) {
         <td class="numeric"><span class="qty-value">${integer.format(item.quantity)} ${escapeHtml(item.unit)}</span></td>
         <td class="numeric"><span class="price-value">${formatMoney(item.unitPriceKopecks)}</span></td>
         <td class="numeric"><span class="sum-value">${formatMoney(item.lineTotalKopecks)}</span></td>
-        <td><span class="row-status">Подобрано</span><div class="eta" style="margin-top:6px">${escapeHtml(item.shippingEta || "Уточняется")}</div></td>
+        <td><span class="row-status">Подобрано</span><div class="eta eta-spaced">${escapeHtml(item.shippingEta || "Уточняется")}</div></td>
       </tr>
     `,
     mobile: `
@@ -260,7 +343,7 @@ function renderPosition(item) {
           <div><span class="mobile-meta-label">Цена за ед.</span><span class="mobile-meta-value">${formatMoney(item.unitPriceKopecks)}</span></div>
           <div><span class="mobile-meta-label">Сумма</span><span class="mobile-meta-value total">${formatMoney(item.lineTotalKopecks)}</span></div>
         </div>
-        <div class="eta" style="margin-top:9px">Отгрузка: ${escapeHtml(item.shippingEta || "Уточняется")}</div>
+        <div class="eta eta-mobile">Отгрузка: ${escapeHtml(item.shippingEta || "Уточняется")}</div>
       </article>
     `
   };
@@ -311,20 +394,45 @@ function showToast(message, type = "success") {
   showToast.timeoutId = window.setTimeout(() => toast.classList.remove("visible"), 3200);
 }
 
-function configureInvoiceLinks(order) {
-  const fileName = "Счёт-" + order.invoice.number + ".pdf";
-  ["heading-invoice-link", "invoice-download", "bottom-invoice-download"].forEach((id) => {
-    const link = document.getElementById(id);
-    link.href = INVOICE_URL;
-    link.download = fileName;
+async function configureInvoiceLinks(order) {
+  const invoiceUrl = order.invoice.url;
+  const fileName = "Счёт-" + order.invoice.number.replace(/[^a-z0-9_-]/gi, "") + ".pdf";
+  const links = [
+    document.getElementById("heading-invoice-link"),
+    document.getElementById("invoice-download"),
+    document.getElementById("bottom-invoice-download"),
+    document.getElementById("invoice-open")
+  ];
+
+  links.forEach((link) => {
+    link.href = invoiceUrl;
+    link.dataset.available = "false";
+    link.setAttribute("aria-disabled", "true");
     link.addEventListener("click", (event) => {
-      if (!link.href) {
+      if (link.dataset.available !== "true") {
         event.preventDefault();
-        showToast("Файл счёта не найден.", "error");
+        showToast("PDF-счёт пока недоступен. Проверьте наличие файла в assets.", "error");
+        return;
       }
+      showToast(link.hasAttribute("download") ? "Скачивание учебного PDF-счёта началось." : "Открытие учебного PDF-счёта.");
     });
   });
-  document.getElementById("invoice-open").href = INVOICE_URL;
+
+  try {
+    const response = await fetch(invoiceUrl, { method: "HEAD", cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType && !contentType.toLowerCase().includes("application/pdf")) {
+      throw new Error("Файл по указанному адресу не является PDF.");
+    }
+    links.forEach((link) => {
+      link.dataset.available = "true";
+      link.setAttribute("aria-disabled", "false");
+    });
+  } catch (error) {
+    console.error("Invoice file check failed:", error);
+    showToast("Не удалось проверить доступность PDF-счёта.", "error");
+  }
 }
 
 function bindEvents() {
@@ -340,16 +448,15 @@ function bindEvents() {
 
   document.querySelectorAll("[data-nav]").forEach((link) => {
     link.addEventListener("click", () => {
-      document.querySelectorAll("[data-nav]").forEach((item) => item.classList.remove("active"));
+      document.querySelectorAll("[data-nav]").forEach((item) => {
+        item.classList.remove("active");
+        item.removeAttribute("aria-current");
+      });
       link.classList.add("active");
+      link.setAttribute("aria-current", "location");
     });
   });
 
-  document.querySelectorAll('a[href^="./assets/invoice-demo.pdf"]').forEach((link) => {
-    link.addEventListener("click", () => {
-      showToast("Счёт DEMO-853933 открыт или загружается.");
-    });
-  });
 }
 
 async function init() {
@@ -357,34 +464,33 @@ async function init() {
     const response = await fetch(DATA_URL, { cache: "no-store" });
     if (!response.ok) throw new Error("Не удалось загрузить учебные данные (" + response.status + ").");
     const order = await response.json();
+    const validationErrors = validateData(order);
+    if (validationErrors.length) {
+      throw new Error("Учебные данные не прошли проверку: " + validationErrors.join(" "));
+    }
 
     state.order = order;
     renderSummary(order);
     renderPositions();
     renderDemoState();
-    configureInvoiceLinks(order);
+    await configureInvoiceLinks(order);
     bindEvents();
 
-    if (!validateData(order)) {
-      showToast("Проверка данных не пройдена: проверьте количество позиций и итоговую сумму.", "error");
-      console.error("Order data validation failed.", getBreakdown(order));
-    } else {
-      console.info("Order data validation passed:", {
-        request: order.number,
-        items: order.items.length,
-        matched: order.processedCount,
-        pending: order.totalCount - order.processedCount,
-        totalKopecks: order.totalKopecks
-      });
-    }
+    console.info("Order data validation passed:", {
+      request: order.number,
+      items: order.items.length,
+      matched: order.processedCount,
+      pending: order.totalCount - order.processedCount,
+      totalKopecks: order.totalKopecks
+    });
   } catch (error) {
     console.error(error);
     document.querySelector(".content").innerHTML = `
-      <section class="panel" style="padding:24px;margin-top:30px">
+      <section class="panel error-panel">
         <div class="section-overline">ОШИБКА ЗАГРУЗКИ</div>
-        <h1 style="font-size:25px;margin-top:10px">Не удалось открыть заявку</h1>
-        <p style="color:#78849a;font-size:13px">${escapeHtml(error.message)}</p>
-        <p style="color:#78849a;font-size:12px">Запустите проект через локальный HTTP-сервер или откройте опубликованную HTTPS-версию.</p>
+        <h1 class="error-title">Не удалось открыть заявку</h1>
+        <p class="error-message">${escapeHtml(error.message)}</p>
+        <p class="error-hint">Запустите проект через локальный HTTP-сервер. Не открывайте index.html напрямую через file://.</p>
       </section>
     `;
   }

@@ -5,6 +5,7 @@
 /invoice-demo.pdf
 
 # Local development artefacts
+/previews/
 .DS_Store
 Thumbs.db
 *.log

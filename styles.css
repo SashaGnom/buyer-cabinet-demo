@@ -25,6 +25,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+:focus-visible { outline: 3px solid rgba(53, 103, 214, .55); outline-offset: 3px; }
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; padding: 10px 14px; border-radius: 7px; color: #fff; background: #244f9f; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
 body {
   margin: 0;
   background: var(--canvas);
@@ -284,6 +287,13 @@ h1 { margin: 7px 0 5px; color: #1b2940; font-family: 'Manrope', sans-serif; font
 .pending-label { display: inline-flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 5px; color: #a77323; background: #fff2dc; font-size: 8px; font-weight: 800; white-space: nowrap; }
 .pending-label::before { width: 5px; height: 5px; border-radius: 50%; background: #d5a04d; content: ""; }
 .pending-product-text { color: #9b8c71; font-size: 9px; line-height: 1.5; }
+.pending-product-note { margin-top: 7px; }
+.eta-spaced { margin-top: 6px; }
+.eta-mobile { margin-top: 9px; }
+.error-panel { margin-top: 30px; padding: 24px; }
+.error-title { margin-top: 10px; font-size: 25px; }
+.error-message { color: #78849a; font-size: 13px; overflow-wrap: anywhere; }
+.error-hint { color: #78849a; font-size: 12px; }
 .pending-amount { color: #a18456; font-size: 8px; font-weight: 700; line-height: 1.45; }
 .table-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 20px; border-top: 1px solid #e9edf3; background: #fbfcfd; }
 .table-footer-note { display: flex; align-items: center; gap: 6px; color: #8792a3; font-size: 9px; }
@@ -323,6 +333,9 @@ h1 { margin: 7px 0 5px; color: #1b2940; font-family: 'Manrope', sans-serif; font
 .next-document small { color: #9aa3b0; font-size: 8px; }
 .icon-download { display: grid; place-items: center; width: 27px; height: 27px; margin-left: auto; border: 1px solid #dfe7f7; border-radius: 7px; color: #4b70ba; background: #f6f8fd; font-size: 16px; font-weight: 700; }
 .icon-download:hover { color: #fff; background: var(--blue); }
+[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+a[aria-disabled="true"] { pointer-events: auto; }
+a:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid rgba(53, 103, 214, .55); outline-offset: 3px; }
 .page-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #a0a9b6; font-size: 8px; }
 .footer-divider { padding: 0 5px; color: #c6ccd6; }
 
@@ -427,6 +440,36 @@ h1 { margin: 7px 0 5px; color: #1b2940; font-family: 'Manrope', sans-serif; font
   .metric-foot { font-size: 8px; }
   .requisites-list { grid-template-columns: 1fr; gap: 11px; }
   .table-footer-note { flex-wrap: wrap; }
+}
+@media (min-width: 761px) {
+  .sidebar-label, .eyebrow, .section-overline, .status-kicker { font-size: 10px; }
+  .nav-link { font-size: 13px; }
+  .help-card p { font-size: 12px; }
+  .sidebar-foot, .topbar-context, .breadcrumbs { font-size: 11px; }
+  .account-name strong { font-size: 12px; }
+  .page-subtitle { font-size: 13px; }
+  .status-description { font-size: 12px; }
+  .metric-label { font-size: 11px; }
+  .metric-foot { font-size: 10px; }
+  .timeline-step strong { font-size: 10px; }
+  .timeline-step small { font-size: 9px; }
+  .process-note p { font-size: 11px; }
+  .demo-disclaimer, .payment-explainer, .text-link { font-size: 10px; }
+  .items-table thead th { font-size: 9px; }
+  .client-product { font-size: 11px; }
+  .supplier-product { font-size: 10px; }
+  .supplier-sku, .match-arrow, .eta { font-size: 9px; }
+  .qty-value, .price-value, .sum-value { font-size: 10px; }
+  .row-status, .pending-label, .pending-product-text, .pending-amount { font-size: 9px; }
+  .table-footer-note, .table-footer-total span, .total-explainer { font-size: 10px; }
+  .requisites-list dt, .requisites-note, .next-document small { font-size: 9px; }
+  .requisites-list dd, .next-action, .next-panel > p { font-size: 11px; }
+  .next-document strong, .page-footer { font-size: 10px; }
+}
+@media (max-width: 760px) {
+  .mobile-item-client { font-size: 12px; }
+  .mobile-item-index, .mobile-meta-label, .mobile-item-supplier-label { font-size: 9px; }
+  .mobile-meta-value, .mobile-item-supplier, .mobile-pending-copy { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
